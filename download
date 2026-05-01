@@ -1,0 +1,14 @@
+RewriteEngine On
+
+# index.php hide
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^([^\.]+)$ $1.php [L]
+
+# directory listing off
+Options -Indexes
+
+# sensitive files protect
+<FilesMatch "(db|config|mail_config|\.env)">
+Deny from all
+</FilesMatch>
